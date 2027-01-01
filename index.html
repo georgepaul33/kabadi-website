@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kabaddi League 2026 Registration</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: white;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        h1 {
+            margin-bottom: 5px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            letter-spacing: 1px;
+            opacity: 0.7;
+            margin-bottom: 5px;
+        }
+
+        .tagline {
+            font-size: 15px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 12px;
+            margin-top: 15px;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.5);
+            transition: 0.3s;
+        }
+
+        img:hover {
+            transform: scale(1.02);
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 14px 28px;
+            font-size: 16px;
+            color: white;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: #ff7b00;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid rgba(255,255,255,0.6);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 6px 20px rgba(255,123,0,0.4);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+        }
+
+        .modal-content {
+            position: relative;
+            margin: 5% auto;
+            width: 85%;
+            height: 85%;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 30px;
+            color: black;
+            cursor: pointer;
+            z-index: 1000;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .footer {
+            margin-top: 15px;
+            font-size: 12px;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>🏆 Kabaddi League 2026</h1>
+        <p class="subtitle">OFFICIAL REGISTRATION PORTAL</p>
+        <p class="tagline">Register now and be part of the action!</p>
+
+        <!-- RULES BUTTON -->
+        <button class="btn btn-secondary" onclick="handleRules()">📄 Rules</button>
+
+        <!-- POSTER -->
+        <img src="IMG-20260426-WA0013.jpg" alt="Event Poster">
+
+        <!-- REGISTER BUTTON -->
+        <a href="https://forms.gle/jn8LswPnSJC2KShj6" target="_blank" class="btn btn-primary">
+            Register Now
+        </a>
+
+        <p class="footer">© 2026 Kabaddi League | All Rights Reserved</p>
+    </div>
+
+    <!-- MODAL -->
+    <div id="pdfModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <iframe id="pdfFrame"></iframe>
+        </div>
+    </div>
+
+    <script>
+        function isMobile() {
+            return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        }
+
+        function getPdfUrl() {
+            return "rules.pdf?v=" + new Date().getTime(); // cache buster
+        }
+
+        function handleRules() {
+            let pdfUrl = getPdfUrl();
+
+            if (isMobile()) {
+                window.open(pdfUrl, "_blank"); // mobile direct open
+            } else {
+                let modal = document.getElementById("pdfModal");
+                let frame = document.getElementById("pdfFrame");
+
+                frame.src = pdfUrl; // always fresh
+                modal.style.display = "block";
+            }
+        }
+
+        function closeModal() {
+            let modal = document.getElementById("pdfModal");
+            let frame = document.getElementById("pdfFrame");
+
+            modal.style.display = "none";
+            frame.src = "";
+        }
+
+        window.onclick = function(event) {
+            let modal = document.getElementById("pdfModal");
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+
+</body>
+</html>
